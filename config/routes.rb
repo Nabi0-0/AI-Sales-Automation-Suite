@@ -7,5 +7,6 @@ Rails.application.routes.draw do
   end
 
   # Set dashboard as homepage
-  root "autodialer#index"
+  root 'autodialer#index'
+  post 'make_call', to: 'autodialer#create'
 end
