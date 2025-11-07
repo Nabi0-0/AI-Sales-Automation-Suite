@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Autodialer</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+  <div class="container py-4">
+    <h1 class="mb-4 text-center">📞 AI Autodialer Dashboard</h1>
+
+    <%= form_with url: "/call", method: :post, local: true do %>
+      <div class="mb-3">
+        <label>Enter Numbers (comma separated)</label>
+        <%= text_area_tag :numbers, '', class: "form-control", placeholder: "+911234567890,+919999999999" %>
+      </div>
+      <div class="mb-3">
+        <label>Message</label>
+        <%= text_area_tag :message, "Hello, this is AeroLeads AI Autodialer!", class: "form-control" %>
+      </div>
+      <%= submit_tag "Start Calling", class: "btn btn-primary" %>
+    <% end %>
+
+    <hr>
+
+    <h3>📊 Call Logs</h3>
+    <table class="table table-striped">
+      <thead>
+        <tr><th>Phone Number</th><th>Status</th><th>Call SID</th><th>Time</th></tr>
+      </thead>
+      <tbody>
+        <% @calls.each do |call| %>
+          <tr>
+            <td><%= call.phone_number %></td>
+            <td><%= call.status %></td>
+            <td><%= call.sid %></td>
+            <td><%= call.created_at.strftime("%Y-%m-%d %H:%M") %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>
