@@ -66,3 +66,6 @@ group :test do
 end
 
 gem "twilio-ruby", "~> 7.8"
+
+gem 'dotenv-rails'
+gem "openai"

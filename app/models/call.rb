@@ -1,3 +1,3 @@
 class Call < ApplicationRecord
-  validates :to_number, presence: true
+  validates :phone_number, presence: true
 end
