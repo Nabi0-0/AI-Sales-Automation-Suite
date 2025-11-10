@@ -1,0 +1,14 @@
+<h1>🧠 AI-Generated Blog</h1>
+
+<div style="margin-top: 20px;">
+  <h2><%= params[:title].presence || "Untitled Blog" %></h2>
+
+  <div style="white-space: pre-line; margin-top: 10px;">
+    <%= @article %>
+  </div>
+</div>
+
+<hr>
+
+<%= link_to "📝 Generate Another Blog", new_blog_path, class: "btn" %> |
+<%= link_to "🏠 Back to Dashboard", root_path, class: "btn" %>
