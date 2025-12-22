@@ -65,7 +65,7 @@ group :test do
   gem "selenium-webdriver"
 end
 
-gem "twilio-ruby", "~> 7.8"
+gem "twilio-ruby", "~> 7.9"
 
 gem 'dotenv-rails'
 gem "openai"
